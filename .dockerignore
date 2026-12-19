@@ -1,0 +1,6 @@
+.git
+web
+sEMG_data
+**/__pycache__
+.pytest_cache
+*.ipynb

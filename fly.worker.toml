@@ -1,0 +1,27 @@
+# EMG analysis worker (Python, Docker) on Fly.io. Run every command from the repository root.
+#   fly apps create <your-worker-app>         (then set `app` below)
+#   fly secrets set -c fly.worker.toml DATABASE_URL=... SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=...
+#   fly deploy -c fly.worker.toml
+app = "emg-fatigue-worker"
+primary_region = "ord"
+
+[build]
+  dockerfile = "worker/Dockerfile"
+
+[env]
+  PORT = "8080"
+  POLL_INTERVAL_S = "2"
+
+# No public services: the worker only talks out to Supabase. Fly checks /health internally.
+[checks]
+  [checks.health]
+    type = "http"
+    port = 8080
+    path = "/"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
