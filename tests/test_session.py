@@ -82,3 +82,18 @@ def test_analyze_rest_only_has_no_reps():
     res = analyze(parse_csv(to_csv(t_us, x)))
     assert res["summary"]["n_reps"] == 0
     assert res["summary"]["fatigue_detected"] is False
+
+
+def test_detect_reps_keeps_weaker_reps_next_to_strong_ones():
+    """Real recordings mix light and hard flexes; a few hard ones must not hide the light ones."""
+    rng = np.random.default_rng(5)
+    from scipy import signal
+    sos = signal.butter(2, [60, 180], btype="band", fs=FS, output="sos")
+    parts = []
+    for amp in [90, 90, 90, 90, 90, 90, 450, 450]:
+        parts.append(rng.normal(0, 3, int(1.5 * FS)))
+        parts.append(signal.sosfilt(sos, rng.normal(0, amp, int(0.7 * FS))))
+    parts.append(rng.normal(0, 3, int(1.5 * FS)))
+    x = np.concatenate(parts) + 2048
+    y = filter_emg(x, FS)
+    assert len(detect_reps(moving_rms(y, FS, 0.1), FS)) == 8

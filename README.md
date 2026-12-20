@@ -24,7 +24,7 @@ Deployment steps are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 1. 4th-order Butterworth bandpass 20-450 Hz (zero-phase offline, causal live) and a 60/50 Hz notch.
 2. 100 ms moving RMS envelope.
-3. Reps: hysteresis thresholds at 30% / 15% of the envelope's baseline-to-peak range, minimum 0.4 s, gaps under 0.3 s merged.
+3. Reps: hysteresis thresholds at 15% / 8% of the envelope's baseline-to-peak range, minimum 0.4 s, gaps under 0.3 s merged.
 4. Mean and median frequency over 20-450 Hz: per 1 s Hann window (0.5 s step) and per rep (Welch PSD).
 5. Fatigue: linear fit of per-rep median frequency; a fitted drop of 10% or more from the first rep to the last is flagged.
 
