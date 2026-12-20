@@ -383,7 +383,7 @@ export default function LivePage() {
           <section className="panel">
             <div className="panel-head"><h2>Setup</h2></div>
             <div className="panel-body small muted stack" style={{ gap: 8 }}>
-              <p>Power the MyoWare from the ESP32&apos;s 3.3 V pin and wire RAW to GPIO 34. Place the electrodes along the muscle belly with the reference on bone.</p>
+              <p>Wire MyoWare VIN to the ESP32&apos;s 3V3, GND to GND, and RAW to GPIO 34. Place the electrodes along the muscle belly with the reference on bone.</p>
               <p>Flash <span className="mono">firmware/emg_ble</span>, then press Connect device and choose EMG-ESP32.</p>
               <p>Keep the laptop unplugged from mains while electrodes are attached.</p>
             </div>

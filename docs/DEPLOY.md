@@ -8,7 +8,7 @@ About 30 minutes end to end. You need a Supabase account, a Fly.io account with 
 2. Open `firmware/emg_ble/emg_ble.ino`, select your board (for example *ESP32 Dev Module*) and port, upload.
 3. Serial Monitor at 115200 baud should print `advertising as EMG-ESP32`.
 
-Wiring: MyoWare **+** to ESP32 **3V3**, **-** to **GND**, **RAW** to **GPIO 34** (the app needs the raw signal, not ENV or RECT, for frequency analysis).
+Wiring: MyoWare **VIN** to ESP32 **3V3**, **GND** to **GND**, **RAW** (a plated hole next to RECT, not a snap) to **GPIO 34** (the app needs the raw signal, not ENV or RECT, for frequency analysis).
 Powering the MyoWare from 5 V can push its output above the ESP32's 3.3 V ADC limit.
 
 ## 2. Supabase
@@ -71,3 +71,11 @@ The frontend also deploys to Vercel unchanged: import the repo, set the root dir
 | Sample rate well under 2000 Hz or many lost samples | Move closer; the firmware needs a negotiated MTU of at least ~250 bytes, which desktop Chrome provides. |
 | Signal flat at 0 or 4095 | Wiring or supply: MyoWare on 3.3 V, RAW to GPIO 34, shared ground. Clipping % shows this. |
 | Sessions stuck on Queued | `fly logs -c fly.worker.toml`; usually a wrong `DATABASE_URL` or service key. |
+
+### Using the MyoWare Cable Shield
+
+With the Cable Shield snapped to the bottom of the sensor, the electrodes go on the 3-lead cable instead of the board:
+red (MID) on the middle of the muscle, blue (END) 2-3 cm along the muscle toward the tendon, black (REF) on bone.
+Power the sensor from the ESP32 (VIN to 3V3) rather than the Power Shield: the Power Shield's LiPo runs up to 4.2 V,
+which can push RAW past the ESP32's 3.3 V input, and a battery-powered sensor needs its GND wired to the ESP32's GND anyway.
+Seat the jumper pins firmly (ideally soldered); a loose RAW contact looks like noise that does not change with flexing.
