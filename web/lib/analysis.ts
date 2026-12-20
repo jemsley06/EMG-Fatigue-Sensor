@@ -22,8 +22,8 @@ export const PARAMS = {
   spectral_step_s: 0.5,
   envelope_rate_hz: 50,
   rep_smooth_s: 0.25,
-  rep_on_frac: 0.3,
-  rep_off_frac: 0.15,
+  rep_on_frac: 0.15,
+  rep_off_frac: 0.08,
   rep_min_s: 0.4,
   rep_merge_gap_s: 0.3,
 };
